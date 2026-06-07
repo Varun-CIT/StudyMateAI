@@ -1,270 +1,280 @@
 # StudyMate AI
 
-## Industry-Oriented Document Question Answering System using Generative AI and Retrieval-Augmented Generation (RAG)
+## Industry-Oriented Document Question Answering System Using Generative AI
 
-### Overview
+**Author:** Varun B
+**Degree:** B.E. Computer Science and Engineering
 
-StudyMate AI is an intelligent document-based Question Answering System that enables users to upload PDF documents and interact with them using natural language.
+---
 
-The application extracts text from uploaded documents, generates semantic embeddings, retrieves the most relevant information using vector search, and produces context-aware responses grounded in the uploaded content.
+## Overview
 
-This project demonstrates practical implementation of Retrieval-Augmented Generation (RAG), semantic search, prompt engineering, and Large Language Model (LLM) integration, which are widely used in modern AI-powered enterprise applications.
+StudyMate AI is a Retrieval-Augmented Generation (RAG) based document question answering system that enables users to upload PDF documents and ask questions in natural language.
+
+The system extracts text from uploaded documents, generates semantic embeddings, retrieves the most relevant document sections using vector similarity search, and produces context-aware answers grounded in the source document.
+
+This project demonstrates the practical application of Generative AI, Prompt Engineering, Semantic Search, and Retrieval-Augmented Generation techniques used in modern enterprise AI systems.
 
 ---
 
 ## Problem Statement
 
-Organizations, educational institutions, and businesses maintain large collections of documents such as manuals, policies, reports, textbooks, and technical documentation.
+Organizations store large volumes of documents such as policies, manuals, reports, and academic materials. Employees and students spend significant time manually searching through these documents to find relevant information.
 
-Searching these documents manually is often time-consuming and inefficient. Modern AI systems address this challenge by combining information retrieval techniques with generative AI models to provide accurate, context-aware answers.
-
-StudyMate AI demonstrates this industry-standard approach through a document question answering system.
+Industry-grade Generative AI systems solve this problem by combining document retrieval techniques with Large Language Models to provide accurate and context-aware answers.
 
 ---
 
-## Objectives
+## Objective
 
-* Build a document-based AI assistant capable of answering questions from uploaded PDFs.
-* Implement Retrieval-Augmented Generation (RAG) for context-grounded responses.
-* Apply prompt engineering techniques to improve answer quality.
-* Reduce hallucinations by restricting answers to retrieved document content.
-* Provide source references for transparency and trustworthiness.
+To build a Generative AI-powered document question answering system that:
+
+* Accepts PDF documents as input
+* Extracts and processes document content
+* Generates semantic embeddings
+* Retrieves relevant document chunks
+* Uses prompt engineering for answer generation
+* Produces grounded responses from document context
+* Handles unsupported queries gracefully
 
 ---
 
-## Key Features
+## Features
 
-### Document Ingestion
+### Document Ingestion and Text Extraction
 
-* Upload PDF documents directly through the web interface.
-* Automatic text extraction from PDF files.
+* PDF upload support
+* Multi-page document processing
+* Automated text extraction
 
-### Document Processing
+### Chunking and Embedding Generation
 
-* Intelligent document chunking for efficient retrieval.
-* Semantic embedding generation using Sentence Transformers.
+* Intelligent document chunking
+* Semantic embedding generation
+* Vector representation of document content
 
-### Vector Search
+### Retrieval-Augmented Generation (RAG)
 
-* Fast similarity search using FAISS.
-* Retrieval of the most relevant document chunks.
+* FAISS-based semantic retrieval
+* Context-aware answer generation
+* Prompt engineering for grounded responses
 
-### Context-Aware Answer Generation
+### Answer Grounding
 
-* Answers generated using retrieved context.
-* Improved factual consistency and relevance.
+* Answers generated from uploaded documents
+* Retrieval of relevant source chunks
+* Reduced hallucination risk
 
-### Source Grounding
+### Missing Information Handling
 
-* Displays document pages used to generate answers.
-* Enhances explainability and trust.
+When information is unavailable in the uploaded document, the system returns:
 
-### Hallucination Control
+Information not found in textbook.
 
-When information is unavailable in the uploaded document, the system responds appropriately rather than generating unsupported content.
+instead of generating unsupported answers.
 
 ---
 
 ## System Architecture
 
-```text
-User Uploads PDF
-        │
-        ▼
+PDF Upload
+
+↓
+
 Text Extraction
-        │
-        ▼
-Document Chunking
-        │
-        ▼
+
+↓
+
+Chunking
+
+↓
+
 Embedding Generation
-        │
-        ▼
+
+↓
+
 FAISS Vector Index
-        │
-        ▼
-User Question
-        │
-        ▼
+
+↓
+
+User Query
+
+↓
+
 Query Embedding
-        │
-        ▼
+
+↓
+
 Similarity Search
-        │
-        ▼
+
+↓
+
 Relevant Context Retrieval
-        │
-        ▼
+
+↓
+
 Prompt Construction
-        │
-        ▼
+
+↓
+
 LLM Response Generation
-        │
-        ▼
-Grounded Answer with Sources
-```
+
+↓
+
+Grounded Answer + Sources
 
 ---
 
 ## Technology Stack
 
-### Frontend
-
-* Streamlit
-
-### Programming Language
-
-* Python
-
-### AI and NLP
-
-* Sentence Transformers
-* Retrieval-Augmented Generation (RAG)
-* Prompt Engineering
-
-### Vector Database
-
-* FAISS
-
-### Document Processing
-
-* PyMuPDF (fitz)
-
-### Numerical Computing
-
-* NumPy
-
-### Large Language Models
-
-* OpenAI API or compatible LLM APIs
+| Component            | Technology                           |
+| -------------------- | ------------------------------------ |
+| Programming Language | Python                               |
+| Frontend             | Streamlit                            |
+| Embedding Model      | Sentence Transformers                |
+| Vector Database      | FAISS                                |
+| Document Processing  | PyPDF                                |
+| AI Framework         | OpenAI API / LLM API                 |
+| AI Technique         | Retrieval-Augmented Generation (RAG) |
+| Prompting            | Context-Aware Prompt Engineering     |
 
 ---
 
-## Project Structure
+## Project Workflow
 
-```text
-StudyMate-AI/
-│
-├── app.py
-│
-├── src/
-│   ├── pdf_loader.py
-│   ├── chunker.py
-│   ├── embeddings.py
-│   ├── retriever.py
-│   └── rag.py
-│
-├── screenshots/
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
+### Step 1: Document Upload
 
----
+The user uploads a PDF document through the Streamlit interface.
 
-## Installation
+### Step 2: Text Extraction
 
-### Clone the Repository
+Text is extracted from all pages of the uploaded PDF.
 
-```bash
-git clone https://github.com/your-username/StudyMate-AI.git
-cd StudyMate-AI
-```
+### Step 3: Chunking
 
-### Create a Virtual Environment
+The extracted text is divided into smaller chunks to improve retrieval efficiency.
 
-```bash
-python -m venv venv
-```
+### Step 4: Embedding Generation
 
-### Activate the Environment
+Sentence Transformers generate semantic embeddings for every chunk.
 
-Windows:
+### Step 5: Index Construction
 
-```bash
-venv\Scripts\activate
-```
+Embeddings are stored in a FAISS vector index.
 
-### Install Dependencies
+### Step 6: User Query Processing
 
-```bash
-pip install -r requirements.txt
-```
+The user's question is converted into an embedding.
+
+### Step 7: Semantic Retrieval
+
+Relevant chunks are retrieved using similarity search.
+
+### Step 8: Context-Aware Prompt Construction
+
+Retrieved chunks are combined with the user query to build the prompt.
+
+### Step 9: Answer Generation
+
+The LLM generates an answer based on the retrieved document context.
+
+### Step 10: Source Display
+
+The application displays source sections used for answer generation.
 
 ---
 
-## Running the Application
+## Evaluation
 
-```bash
-streamlit run app.py
-```
+### Functional Test Results
 
-Open the application in your browser:
+| Test Case | Query                                              | Expected Outcome                   | Actual Outcome                        | Status |
+| --------- | -------------------------------------------------- | ---------------------------------- | ------------------------------------- | ------ |
+| 1         | What are the course objectives?                    | Retrieve objectives from document  | Retrieved course objectives correctly | Passed |
+| 2         | What is Bubble Sort?                               | Retrieve definition from textbook  | Returned correct definition           | Passed |
+| 3         | Explain Linear Search                              | Retrieve explanation from document | Retrieved explanation successfully    | Passed |
+| 4         | Difference between Linear Search and Binary Search | Retrieve comparison                | Retrieved comparison correctly        | Passed |
+| 5         | Give C++ code for Heap Sort                        | Retrieve code from document        | Returned Heap Sort implementation     | Passed |
+| 6         | Explain Hashing                                    | Retrieve hashing concept           | Returned textbook explanation         | Passed |
+| 7         | Explain collision handling techniques              | Retrieve hashing methods           | Returned chaining and probing methods | Passed |
+| 8         | Explain Heap Sort fully                            | Retrieve detailed explanation      | Generated grounded answer             | Passed |
+| 9         | Who is the founder of Zoho?                        | Reject unsupported query           | Returned fallback response            | Passed |
+| 10        | Explain Quantum Computing                          | Reject unsupported query           | Returned fallback response            | Passed |
 
-```text
-http://localhost:8501
-```
+### Evaluation Summary
 
----
-
-## Workflow
-
-1. Upload a PDF document.
-2. Extract text from the document.
-3. Split content into smaller chunks.
-4. Generate embeddings for each chunk.
-5. Store embeddings in a FAISS index.
-6. Accept a user question.
-7. Generate an embedding for the query.
-8. Retrieve the most relevant document chunks.
-9. Build a context-aware prompt.
-10. Generate a grounded response using the LLM.
-11. Display the answer along with source references.
-
----
-
-## Example Questions
-
-### Data Structures
-
-* What are the course objectives?
-* Explain Heap Sort.
-* What is Hashing?
-* Explain Binary Search.
-* Give the C++ code for Merge Sort.
-
-### Database Management Systems
-
-* What is a cursor?
-* Explain JOIN operations.
-* What is exception handling in PL/SQL?
-
-### Artificial Intelligence
-
-* Explain A* Search.
-* What is a Constraint Satisfaction Problem?
-* Explain Greedy Best First Search.
+| Metric                                 | Result                    |
+| -------------------------------------- | ------------------------- |
+| Documents Tested                       | Multiple PDF Documents    |
+| Test Queries Executed                  | 10                        |
+| Successful Retrievals                  | 8                         |
+| Unsupported Queries Correctly Rejected | 2                         |
+| Answer Grounding                       | Enabled                   |
+| Source Attribution                     | Enabled                   |
+| Hallucination Prevention               | Enabled                   |
+| Overall Functional Accuracy            | Successfully Demonstrated |
 
 ---
 
 ## Screenshots
 
-### Home Page
+### Home Screen
 
-Add screenshot here.
+[View Full Image](screenshots/home.png)
 
-### PDF Upload and Processing
+![Home Screen](screenshots/home.png)
 
-Add screenshot here.
+The main interface of StudyMate AI where users upload documents and interact with the AI assistant.
 
-### Question Answering Interface
+### Document Upload and Processing
 
-Add screenshot here.
+[View Full Image](screenshots/upload.png)
 
-### Source References
+![Upload Screen](screenshots/upload.png)
 
-Add screenshot here.
+PDF upload and document processing workflow.
+
+### Question Answering Example
+
+[View Full Image](screenshots/bubblesort.png)
+
+![Bubble Sort Query](screenshots/bubblesort.png)
+
+Example showing retrieval-augmented answering from uploaded academic documents.
+
+### Code Generation Example
+
+[View Full Image](screenshots/coding.png)
+
+![Coding Example](screenshots/coding.png)
+
+Demonstration of document-grounded programming assistance.
+
+### Handling Unsupported Queries
+
+[View Full Image](screenshots/fallback.png)
+
+![Fallback Response](screenshots/fallback.png)
+
+The system gracefully handles unsupported questions by returning a fallback response.
+
+---
+
+## Requirements Addressed
+
+### Core Requirements
+
+* Document ingestion and text extraction
+* Chunking and embedding generation
+* Context-aware prompt design
+* Query understanding and response generation
+* Answer grounding from document context
+
+### Additional Tasks
+
+* Handling irrelevant or missing information
+* Evaluation of answer accuracy
+* System workflow documentation
 
 ---
 
@@ -272,52 +282,62 @@ Add screenshot here.
 
 This project provided practical experience in:
 
-* Retrieval-Augmented Generation (RAG)
-* Semantic Search
-* Vector Databases and FAISS
-* Prompt Engineering
-* Large Language Model Integration
-* Document Intelligence Systems
-* Streamlit Application Development
-* AI Product Development
+* Generative AI application development
+* Retrieval-Augmented Generation
+* Semantic search systems
+* Vector databases
+* Prompt engineering
+* Enterprise AI workflows
 
 ---
 
-## Future Enhancements
+## Expected Outcomes Achieved
 
-* Multi-document support
-* OCR support for scanned PDFs
-* Conversational memory
-* PDF highlighting and citations
-* Cloud deployment
-* Hybrid retrieval methods
-* Support for additional document formats
+* Hands-on experience with document-based AI systems
+* Understanding of Retrieval-Augmented Generation
+* Development of an industry-ready AI portfolio project
+* Exposure to enterprise-grade AI workflows
 
 ---
 
-## Industry Relevance
+## Job Relevance
 
-This project demonstrates skills relevant to:
+This project aligns with skills required for:
 
 * Generative AI Engineer
 * Prompt Engineer
 * AI Application Developer
 * NLP Engineer
 * Machine Learning Engineer
-* Retrieval-Augmented Generation (RAG) Engineer
+* AI Solutions Developer
 
 ---
 
-## Author
+## Future Enhancements
 
-**Varun B**
+* Multi-document querying
+* Conversation memory
+* Hybrid search
+* Citation highlighting
+* Cloud deployment
+* User authentication
+* Document summarization
+* Additional file format support
 
-BE. Computer Science and Engineering
+---
 
-Areas of Interest:
+## Installation
 
-* Generative AI
-* Retrieval-Augmented Generation
-* Natural Language Processing
-* Machine Learning
-* Software Engineering
+git clone https://github.com/Varun-CIT/StudyMateAI.git
+
+cd StudyMateAI
+
+pip install -r requirements.txt
+
+streamlit run app.py
+
+---
+
+## License
+
+This project is developed for educational, research, and portfolio purposes.
